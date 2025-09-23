@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Día de la Amistad</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: midnightblue;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #ramo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    .flor {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #mensaje {
+      position: absolute;
+      top: 15%;
+      width: 100%;
+      text-align: center;
+      color: gold;
+      font-size: 36px;
+      font-weight: bold;
+      z-index: 3;
+    }
+
+    #firma {
+      position: absolute;
+      bottom: 10%;
+      width: 100%;
+      text-align: center;
+      color: red;
+      font-size: 20px;
+      font-style: italic;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mensaje">¡Feliz Día de la Amistad Atrasado!<br>21 de Septiembre</div>
+  <img id="ramo" src="assets/ramo.png" alt="Ramo">
+  <div id="firma">De tu querido compañero y amigo:<br>Fabian — Teletubi.com</div>
+
+  <script>
+    const florSrc = "assets/flor.png";
+    const florSize = 50;
+    const delay = 100;
+    let contador = 0;
+
+    function crearFlor(x, y) {
+      const flor = document.createElement("img");
+      flor.src = florSrc;
+      flor.className = "flor";
+      flor.style.left = x + "px";
+      flor.style.top = y + "px";
+      document.body.appendChild(flor);
+
+      setTimeout(() => {
+        flor.style.opacity = 1;
+      }, contador * delay);
+
+      contador++;
+    }
+
+    function distribuirFlores() {
+      const ancho = window.innerWidth;
+      const alto = window.innerHeight;
+
+      for (let x = 0; x < ancho; x += florSize) {
+        crearFlor(x, 0); // arriba
+        crearFlor(x, alto - florSize); // abajo
+      }
+
+      for (let y = 0; y < alto; y += florSize) {
+        crearFlor(0, y); // izquierda
+        crearFlor(ancho - florSize, y); // derecha
+      }
+    }
+
+    window.onload = distribuirFlores;
+  </script>
+
+</body>
+</html>
